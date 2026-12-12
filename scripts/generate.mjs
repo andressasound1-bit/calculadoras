@@ -15,7 +15,7 @@ const DRY = process.argv.includes('--dry');
 const POSTS_DIR = path.join(ROOT, 'content', 'posts');
 const STATE_FILE = path.join(ROOT, 'data', 'state.json');
 const state = fs.existsSync(STATE_FILE) ? JSON.parse(fs.readFileSync(STATE_FILE, 'utf8')) : {};
-state.used ||= []; state.topics ||= {}; state.guias ||= [];
+state.used ||= []; state.recentes ||= []; state.guias ||= [];
 
 // ---------- leitura dos feeds ----------
 const ENT = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' };
@@ -40,9 +40,29 @@ async function readFeed(src) {
 
 // ---------- pauta: notícia trabalhista ----------
 const TRABALHO = /trabalhador|trabalhista|\bCLT\b|carteira assinada|sal[aá]rio m[ií]nimo|FGTS|seguro-desemprego|abono salarial|PIS\b|13º|d[eé]cimo terceiro|f[eé]rias|jornada|escala 6x1|6x1|hora extra|demiss|rescis|aviso pr[eé]vio|INSS|aposentadoria|imposto de renda|isen[cç][aã]o do IR|Minist[eé]rio do Trabalho|Justi[cç]a do Trabalho|TST\b|emprego formal|Caged|desemprego|licen[cç]a-(maternidade|paternidade)|vale-(transporte|refei[cç][aã]o|alimenta[cç][aã]o)|piso salarial|reajuste salarial|sindica/i;
-const NAO = /futebol|novela|BBB|loteria|mega-sena|bolsa de valores|d[oó]lar fecha|Ibovespa/i;
-const topicKey = title => slugify(title).split('-').filter(w => w.length > 3).slice(0, 4).join('-');
-const recentTopics = () => Object.entries(state.topics).filter(([, d]) => Date.now() - new Date(d) < 5 * 86400e3).map(([k]) => k);
+const NAO = /futebol|novela|BBB|loteria|mega-sena|bolsa de valores|d[oó]lar fecha|Ibovespa|\bEUA\b|Estados Unidos|american[oa]|Trump|Europa|europe|China|chin[eê]s|Argentina|green card|Reino Unido|Jap[aã]o/i;
+// Assuntos que o trabalhador mais pesquisa (cada um soma pontos na nota da notícia).
+const QUENTE = [
+  [/sal[aá]rio m[ií]nimo/i, 5], [/13º|d[eé]cimo terceiro/i, 5], [/FGTS|saque-anivers/i, 5], [/6x1|5x2|fim da escala|redu[cç][aã]o da jornada/i, 5],
+  [/isen[cç][aã]o|imposto de renda|\bIR\b|restitui/i, 4], [/INSS|aposentad|benef[ií]cio/i, 4], [/abono salarial|PIS\b|PIS\/Pasep/i, 5],
+  [/seguro-desemprego/i, 4], [/f[eé]rias/i, 3], [/demiss|demitid|rescis|justa causa/i, 3], [/CLT|carteira assinada/i, 3],
+  [/reajuste|aumento|piso/i, 3], [/calend[aá]rio|quando (cai|sai|recebe)|come[cç]a|liberad|prazo|pagamento|deposit/i, 3],
+  [/novas? regras?|muda|mudan[cç]a|aprovad|sancion|vale a partir|entra em vigor/i, 3], [/R\$ ?\d/i, 2], [/INPC|infla[cç][aã]o|corre[cç][aã]o (do|dos) sal/i, 2],
+];
+const STOP = new Set('para pelo pela pelos pelas como mais menos sobre entre após antes desde quando onde quem qual quais será serão está estão foram pode podem deve devem diz afirma governo brasil anos novo nova novos novas'.split(' '));
+const palavras = t => new Set(slugify(t).split('-').filter(w => w.length > 3 && !STOP.has(w)));
+const parecido = (a, b) => { let n = 0; for (const w of a) if (b.has(w)) n++; return n / Math.max(1, Math.min(a.size, b.size)); };
+const recentes = () => (state.recentes || []).filter(r => Date.now() - new Date(r.data) < 3 * 86400e3).map(r => palavras(r.titulo));
+
+// Nota de "hype": assunto quente + quantas fontes falam do mesmo tema + quão recente é.
+function nota(it, todas) {
+  let s = QUENTE.reduce((acc, [re, p]) => acc + (re.test(it.title) ? p : 0), 0);
+  const w = palavras(it.title);
+  const repercussao = todas.filter(o => o !== it && parecido(w, palavras(o.title)) >= 0.4).length;
+  s += Math.min(repercussao, 4) * 3;
+  s -= (Date.now() - it.date) / 3600e3 / 6; // perde 1 ponto a cada 6 horas
+  return s;
+}
 
 async function pickNoticia() {
   const all = [];
@@ -51,13 +71,16 @@ async function pickNoticia() {
   }
   const seen = new Set();
   const count = (s, re) => (s.match(re) || []).length;
-  return all
-    .filter(it => it.link && !seen.has(it.link) && seen.add(it.link))
-    .filter(it => it.title && !isNaN(it.date) && Date.now() - it.date < 3 * 86400e3)
-    .filter(it => !state.used.includes(it.link) && !recentTopics().includes(topicKey(it.title)))
+  const pool = all.filter(it => it.link && !seen.has(it.link) && seen.add(it.link))
+    .filter(it => it.title && !isNaN(it.date) && Date.now() - it.date < 2 * 86400e3);
+  const jaFeitas = recentes();
+  return pool
+    .filter(it => !state.used.includes(it.link) && !jaFeitas.some(r => parecido(palavras(it.title), r) >= 0.5))
     .filter(it => it.text.length > 800 && !NAO.test(it.title))
     .filter(it => TRABALHO.test(it.title) || count(it.text, new RegExp(TRABALHO.source, 'gi')) >= 4)
-    .sort((a, b) => (TRABALHO.test(b.title) - TRABALHO.test(a.title)) || (b.date - a.date));
+    .map(it => ({ ...it, nota: nota(it, pool) }))
+    .filter(it => it.nota > -3)
+    .sort((a, b) => b.nota - a.nota);
 }
 
 // ---------- pauta reserva: guias (fonte = textos e tabelas do próprio site) ----------
@@ -101,7 +124,7 @@ function pickGuia() {
 // ---------- IA ----------
 const CALC_LIST = Object.entries(CALCS).map(([s, d]) => `  • ${s}: ${d.nome} (link /${s}/)`).join('\n');
 const COMUM = `SEO:
-- "title": até 65 caracteres, claro, com a palavra-chave no início. Sem clickbait enganoso.
+- "title": até 65 caracteres, com a palavra-chave no início. Deve ser CHAMATIVO e gerar vontade de clicar: destaque o que o trabalhador ganha, perde ou precisa fazer, com números concretos, datas ou "o que muda" (ex.: "13º salário: quem recebe a 2ª parcela até sexta e quanto cai na conta"). Mas tem que ser 100% fiel ao texto: nada de prometer o que a matéria não entrega, nem tratar proposta como se já valesse.
 - "description": 140 a 160 caracteres, com a palavra-chave.
 - "keyword": palavra-chave principal (ex.: "aviso prévio proporcional").
 - "slug": curto, sem acentos, separado por hífens.
@@ -123,7 +146,7 @@ REGRAS OBRIGATÓRIAS:
 2. Seja NEUTRO e APARTIDÁRIO: não opine, não elogie nem critique políticos, partidos ou governos. Atribua declarações a quem as fez.
 3. Se a fonte não disser como o tema afeta o trabalhador, NÃO invente efeitos. Propostas em tramitação NÃO estão valendo: deixe isso claro.
 4. Texto 100% original, sem copiar frases da fonte.
-5. Tom jornalístico e didático, frases curtas, sem sensacionalismo.
+5. Tom jornalístico, direto e envolvente, frases curtas. Comece pelo que mais interessa ao bolso do trabalhador. Sem sensacionalismo nem alarmismo.
 
 ESTRUTURA (campo "body", Markdown, sem título H1):
 - 1º parágrafo: o que aconteceu e por que importa para o trabalhador.
@@ -162,9 +185,9 @@ if (!it) {
   it = pickGuia();
 }
 if (!it) { console.log('Nada novo para publicar agora.'); process.exit(0); }
-console.log(`Pauta escolhida: ${it.title}${it.link ? `\n  ${it.link} (${it.source})` : ' (guia)'}`);
+console.log(`Pauta escolhida${it.nota !== undefined ? ` [nota ${it.nota.toFixed(1)}]` : ''}: ${it.title}${it.link ? `\n  ${it.link} (${it.source})` : ' (guia)'}`);
 if (DRY) {
-  if (candidates.length > 1) console.log(`\nOutras ${candidates.length - 1} candidatas:\n` + candidates.slice(1, 8).map(c => `  - ${c.title}`).join('\n'));
+  if (candidates.length > 1) console.log(`\nOutras ${candidates.length - 1} candidatas:\n` + candidates.slice(1, 8).map(c => `  - [nota ${c.nota.toFixed(1)}] ${c.title}`).join('\n'));
   process.exit(0);
 }
 
@@ -196,9 +219,9 @@ fs.writeFileSync(file, serializeFrontmatter(data, body));
 if (guia) state.guias.push(it.id);
 else {
   state.used = [it.link, ...state.used].slice(0, 1000);
-  state.topics[topicKey(it.title)] = today;
+  state.recentes = [{ titulo: it.title, data: today }, ...state.recentes].slice(0, 60);
 }
-for (const [k, d] of Object.entries(state.topics)) if (Date.now() - new Date(d) > 30 * 86400e3) delete state.topics[k];
+delete state.topics;
 fs.mkdirSync(path.dirname(STATE_FILE), { recursive: true });
 fs.writeFileSync(STATE_FILE, JSON.stringify(state, null, 2));
 console.log(`Artigo salvo: ${path.relative(ROOT, file)}`);

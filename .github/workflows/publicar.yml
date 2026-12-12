@@ -2,9 +2,11 @@ name: Publicar site e artigos
 
 on:
   schedule:
-    # Horários em UTC (Brasília = UTC-3): 09h e 17h.
-    - cron: '0 12 * * *'
-    - cron: '0 20 * * *'
+    # Horários em UTC (Brasília = UTC-3): 08h, 12h, 16h e 20h.
+    - cron: '0 11 * * *'
+    - cron: '0 15 * * *'
+    - cron: '0 19 * * *'
+    - cron: '0 23 * * *'
   workflow_dispatch:      # botão "Run workflow" para publicar na hora
   push:
     branches: [main]      # ao mudar o site (ou aprovar tabelas novas), só republica

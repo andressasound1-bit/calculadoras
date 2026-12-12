@@ -4,7 +4,7 @@
 
 | Robô | Quando | O que faz |
 |---|---|---|
-| Publicar site e artigos | Todo dia, 9h e 17h | Testa os cálculos, escreve 1 artigo e atualiza o site. Se um teste falhar, o site **não** é atualizado. |
+| Publicar site e artigos | Todo dia, 8h, 12h, 16h e 20h | Testa os cálculos, escreve 1 notícia (a mais comentada do momento) e atualiza o site. Se um teste falhar, o site **não** é atualizado. |
 | Conferência semanal | Toda segunda, 9h | Compara as tabelas do site com as páginas oficiais do INSS e da Receita. |
 
 ## Quando o governo muda uma tabela
