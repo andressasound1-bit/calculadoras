@@ -1,0 +1,28 @@
+{
+  "siteName": "Faz a Conta CLT",
+  "tagline": "Calculadoras trabalhistas grátis: salário líquido, rescisão, férias, 13º, FGTS e mais",
+  "siteUrl": "https://andressasound1-bit.github.io/calculadoras",
+  "contactEmail": "ammantrowrite@gmail.com",
+  "owner": "",
+  "googleVerification": "",
+  "adsenseClient": "",
+  "adSlots": {
+    "topo": "",
+    "resultado": "",
+    "conteudo": "",
+    "lateral": "",
+    "lista": ""
+  },
+  "ordemCalculadoras": ["salario-liquido", "rescisao", "ferias", "decimo-terceiro", "imposto-de-renda", "horas-extras", "fgts", "seguro-desemprego", "inss"],
+  "categories": ["Notícias", "Salário", "Rescisão", "Férias e 13º", "FGTS", "Seguro-Desemprego", "INSS e Aposentadoria", "Imposto de Renda", "Jornada de Trabalho", "Direitos do Trabalhador"],
+  "postsPerPage": 20,
+  "ai": {
+    "githubModel": "openai/gpt-4.1-mini",
+    "geminiModel": "gemini-flash-latest"
+  },
+  "sources": [
+    { "name": "Agência Brasil", "url": "https://agenciabrasil.ebc.com.br/rss/economia/feed.xml" },
+    { "name": "Agência Brasil", "url": "https://agenciabrasil.ebc.com.br/rss/ultimasnoticias/feed.xml" },
+    { "name": "Agência Câmara de Notícias", "url": "https://www.camara.leg.br/noticias/rss/ultimas-noticias" }
+  ]
+}

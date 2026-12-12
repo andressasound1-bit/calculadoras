@@ -1,0 +1,70 @@
+name: Conferência semanal das tabelas
+
+on:
+  schedule:
+    - cron: '0 12 * * 1'   # toda segunda-feira, 9h de Brasília
+  workflow_dispatch:       # botão "Run workflow" para conferir na hora
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+jobs:
+  conferir:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - name: Comparar com as páginas oficiais
+        id: conf
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: node scripts/conferir.mjs
+
+      - name: Testar os cálculos com as tabelas novas
+        id: testes
+        if: steps.conf.outputs.status == 'atualizar'
+        continue-on-error: true
+        run: node --test "tests/*.test.mjs"
+
+      - name: Abrir pedido de atualização (pull request)
+        if: steps.conf.outputs.status == 'atualizar'
+        run: |
+          gh label create conferencia --color 0a8a5f --description "Conferência das tabelas" --force || true
+          RAMO="atualizar-tabelas"
+          if [ "${{ steps.testes.outcome }}" != "success" ]; then
+            printf '\n\n> ⚠️ **Os testes automáticos falharam com os valores novos.** Não aprove sem revisar: o site não será atualizado enquanto os testes falharem.\n' >> conferencia/relatorio.md
+          fi
+          git config user.name "robo-do-site"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$RAMO"
+          git add data/tabelas.json
+          git commit -m "Atualizar tabelas oficiais ($(date +%d/%m/%Y))"
+          git push -f origin "$RAMO"
+          if [ -n "$(gh pr list --head "$RAMO" --state open --json number -q '.[0].number')" ]; then
+            gh pr comment "$RAMO" --body-file conferencia/relatorio.md
+          elif ! gh pr create --head "$RAMO" --base main --label conferencia \
+               --title "Atualizar tabelas oficiais (conferência de $(date +%d/%m/%Y))" \
+               --body-file conferencia/relatorio.md; then
+            # O GitHub pode bloquear pull requests criados por robôs: abre um aviso com o link.
+            printf '\n\n**Para aprovar:** abra %s e clique em "Create pull request" e depois em "Merge".\n' \
+              "${{ github.server_url }}/${{ github.repository }}/compare/main...$RAMO" >> conferencia/relatorio.md
+            gh issue create --label conferencia --title "Tabelas oficiais mudaram: revisar atualização" --body-file conferencia/relatorio.md
+          fi
+
+      - name: Abrir aviso (issue)
+        if: steps.conf.outputs.status == 'avisar'
+        run: |
+          gh label create conferencia --color 0a8a5f --description "Conferência das tabelas" --force || true
+          ABERTA=$(gh issue list --label conferencia --state open --json number -q '.[0].number')
+          if [ -n "$ABERTA" ]; then
+            gh issue comment "$ABERTA" --body-file conferencia/relatorio.md
+          else
+            gh issue create --label conferencia --title "Conferência das tabelas: verificar" --body-file conferencia/relatorio.md
+          fi

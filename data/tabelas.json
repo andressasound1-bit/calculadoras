@@ -1,0 +1,73 @@
+{
+  "ano": 2026,
+  "atualizadoEm": "2026-12-12",
+  "salarioMinimo": 1621.00,
+  "inss": {
+    "vigencia": "Competência janeiro de 2026",
+    "fonte": "Portaria Interministerial MPS/MF nº 13, de 09/01/2026",
+    "url": "https://www.gov.br/inss/pt-br/direitos-e-deveres/inscricao-e-contribuicao/tabela-de-contribuicao-mensal",
+    "faixas": [
+      { "ate": 1621.00, "aliquota": 0.075 },
+      { "ate": 2902.84, "aliquota": 0.09 },
+      { "ate": 4354.27, "aliquota": 0.12 },
+      { "ate": 8475.55, "aliquota": 0.14 }
+    ]
+  },
+  "irrf": {
+    "vigencia": "A partir de janeiro de 2026",
+    "fonte": "Lei nº 15.191/2025 e Lei nº 15.270/2025",
+    "url": "https://www.gov.br/receitafederal/pt-br/assuntos/meu-imposto-de-renda/tabelas/2026",
+    "faixas": [
+      { "ate": 2428.80, "aliquota": 0, "deducao": 0 },
+      { "ate": 2826.65, "aliquota": 0.075, "deducao": 182.16 },
+      { "ate": 3751.05, "aliquota": 0.15, "deducao": 394.16 },
+      { "ate": 4664.68, "aliquota": 0.225, "deducao": 675.49 },
+      { "ate": null, "aliquota": 0.275, "deducao": 908.73 }
+    ],
+    "dependente": 189.59,
+    "simplificado": 607.20,
+    "reducao": {
+      "limiteIsencao": 5000.00,
+      "maximo": 312.89,
+      "limiteFinal": 7350.00,
+      "a": 978.62,
+      "b": 0.133145
+    }
+  },
+  "seguroDesemprego": {
+    "vigencia": "A partir de 11 de janeiro de 2026",
+    "fonte": "Ministério do Trabalho e Emprego (reajuste pelo INPC de 3,90%)",
+    "faixa1Ate": 2222.17,
+    "faixa1Percentual": 0.8,
+    "faixa2Ate": 3703.99,
+    "faixa2Base": 1777.74,
+    "faixa2Percentual": 0.5,
+    "teto": 2518.65
+  },
+  "fgts": {
+    "aliquotaDeposito": 0.08,
+    "multaSemJustaCausa": 0.40,
+    "multaAcordo": 0.20,
+    "saqueAniversario": [
+      { "ate": 500.00, "aliquota": 0.50, "adicional": 0 },
+      { "ate": 1000.00, "aliquota": 0.40, "adicional": 50 },
+      { "ate": 5000.00, "aliquota": 0.30, "adicional": 150 },
+      { "ate": 10000.00, "aliquota": 0.20, "adicional": 650 },
+      { "ate": 15000.00, "aliquota": 0.15, "adicional": 1150 },
+      { "ate": 20000.00, "aliquota": 0.10, "adicional": 1900 },
+      { "ate": null, "aliquota": 0.05, "adicional": 2900 }
+    ]
+  },
+  "conferencia": [
+    {
+      "nome": "Tabela do INSS (empregados)",
+      "url": "https://www.gov.br/inss/pt-br/direitos-e-deveres/inscricao-e-contribuicao/tabela-de-contribuicao-mensal",
+      "deveConter": ["1.621,00", "2.902,84", "4.354,27", "8.475,55", "JANEIRO DE 2026"]
+    },
+    {
+      "nome": "Tabela do Imposto de Renda (IRRF mensal)",
+      "url": "https://www.gov.br/receitafederal/pt-br/assuntos/meu-imposto-de-renda/tabelas/2026",
+      "deveConter": ["2.428,80", "2.826,65", "3.751,05", "4.664,68", "182,16", "394,16", "675,49", "908,73", "189,59", "607,20", "312,89", "978,62", "0,133145"]
+    }
+  ]
+}

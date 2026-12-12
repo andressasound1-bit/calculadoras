@@ -1,0 +1,60 @@
+name: Publicar site e artigos
+
+on:
+  schedule:
+    # Horários em UTC (Brasília = UTC-3): 09h e 17h.
+    - cron: '0 12 * * *'
+    - cron: '0 20 * * *'
+  workflow_dispatch:      # botão "Run workflow" para publicar na hora
+  push:
+    branches: [main]      # ao mudar o site (ou aprovar tabelas novas), só republica
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: publicar
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      # Se algum cálculo der errado, o site NÃO é atualizado.
+      - name: Testar os cálculos
+        run: node --test "tests/*.test.mjs"
+
+      - name: Escrever novo artigo
+        if: github.event_name != 'push'
+        continue-on-error: true   # se a IA falhar, o site é publicado mesmo assim
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: node scripts/generate.mjs
+
+      - name: Salvar artigo no repositório
+        if: github.event_name != 'push'
+        run: |
+          git config user.name "robo-do-site"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add content data/state.json
+          git diff --cached --quiet || (git commit -m "Novo artigo" && git push)
+
+      - name: Gerar o site
+        run: node scripts/build.mjs
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+      - id: deploy
+        uses: actions/deploy-pages@v4
