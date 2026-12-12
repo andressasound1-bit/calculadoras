@@ -210,3 +210,17 @@ table { border-collapse: collapse; width: 100%; font-size: 15.5px; }
 .cookie a { color: #fff; }
 .cookie button { flex-shrink: 0; background: var(--brand); color: #fff; border: 0; border-radius: 8px; padding: 9px 18px; font: inherit; font-weight: 700; cursor: pointer; }
 @media (max-width: 600px) { .cookie { flex-direction: column; align-items: stretch; } body { font-size: 16px; } .wrap { padding: 0 14px; } .post { border-radius: 0; margin: 0 -14px; border-left: 0; border-right: 0; } .calc { border-radius: 16px; } }
+
+/* ---------- capas e compartilhamento ---------- */
+.card { overflow: hidden; }
+.card-img { display: block; margin: -18px -20px 14px; }
+.card-img img, .capa { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.card:has(.card-img) { border-top-width: 1px; }
+.capa { border-radius: 14px; margin: 18px 0 6px; }
+.share { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 14px 0 4px; font-size: 14px; }
+.share span { color: var(--muted); font-weight: 600; }
+.share a { color: #fff; text-decoration: none; font-weight: 700; padding: 7px 14px; border-radius: 999px; }
+.s-wa { background: #1fa855; } .s-tg { background: #229ed9; } .s-fb { background: #1877f2; }
+.share a:hover { filter: brightness(1.08); }
+.btn-wa { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; margin-top: 14px; background: #1fa855; color: #fff; font: inherit; font-weight: 800; font-size: 16px; border: 0; border-radius: 12px; padding: 13px; text-decoration: none; cursor: pointer; }
+.btn-wa:hover { background: #178a45; }

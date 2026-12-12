@@ -49,6 +49,8 @@ const wordmark = (() => { const w = esc(config.siteName).split(' '); return w.le
 
 const posts = readPosts();
 const postUrl = p => `/artigos/${p.slug}/`;
+const capa = p => fs.existsSync(path.join(ROOT, 'content', 'capas', `${p.slug}.png`)) ? `/capas/${p.slug}.png` : null;
+const shareBox = (link, texto) => { const u = encodeURIComponent(link), t = encodeURIComponent(texto); return `<div class="share"><span>Compartilhe:</span><a class="s-wa" href="https://api.whatsapp.com/send?text=${t}%20${u}" target="_blank" rel="noopener">WhatsApp</a><a class="s-tg" href="https://t.me/share/url?url=${u}&text=${t}" target="_blank" rel="noopener">Telegram</a><a class="s-fb" href="https://www.facebook.com/sharer/sharer.php?u=${u}" target="_blank" rel="noopener">Facebook</a></div>`; };
 const catUrl = c => `/artigos/categoria/${slugify(c)}/`;
 const catOf = p => config.categories.includes(p.category) ? p.category : 'Notícias';
 const activeCats = config.categories.filter(c => posts.some(p => catOf(p) === c));
@@ -66,7 +68,8 @@ const CALC_PAGES = Object.fromEntries(ORDEM.map(slug => {
 }));
 const calcTitle = s => CALC_PAGES[s].menu || CALCS[s].nome;
 
-function layout({ title, description, canonical, body, jsonld = [], ogType = 'website', robots = 'index,follow,max-image-preview:large', extraHead = '', current = '', scripts = '' }) {
+function layout({ title, description, canonical, body, jsonld = [], ogType = 'website', robots = 'index,follow,max-image-preview:large', extraHead = '', current = '', scripts = '', ogImage = null }) {
+  const img = ogImage ? { src: ogImage, w: 1200, h: 675 } : { src: '/og-image.png', w: 1200, h: 630 };
   const fullTitle = title.includes(config.siteName) ? title : `${title} | ${config.siteName}`;
   const nav = [['/', 'Início', 'home'], ...ORDEM.slice(0, 5).map(s => [`/${s}/`, calcTitle(s), s]), ['/tabelas/', 'Tabelas', 'tabelas'], ['/artigos/', 'Artigos', 'artigos']];
   return `<!DOCTYPE html>
@@ -85,9 +88,9 @@ ${config.googleVerification ? `<meta name="google-site-verification" content="${
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${abs(canonical)}">
-<meta property="og:image" content="${abs('/og-image.png')}">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
+<meta property="og:image" content="${abs(img.src)}">
+<meta property="og:image:width" content="${img.w}">
+<meta property="og:image:height" content="${img.h}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="${url('/favicon.svg')}" type="image/svg+xml">
 <link rel="apple-touch-icon" href="${url('/logo.png')}">
@@ -267,7 +270,8 @@ Toda semana, as tabelas do site são comparadas automaticamente com as páginas 
 
 // ---------- artigos ----------
 function card(p) {
-  return `<article class="card"><a class="badge" href="${url(catUrl(catOf(p)))}">${esc(catOf(p))}</a>
+  const c = capa(p);
+  return `<article class="card">${c ? `<a class="card-img" href="${url(postUrl(p))}" tabindex="-1" aria-hidden="true"><img src="${url(c)}" width="1200" height="675" alt="" loading="lazy" decoding="async"></a>` : ''}<a class="badge" href="${url(catUrl(catOf(p)))}">${esc(catOf(p))}</a>
 <h3><a href="${url(postUrl(p))}">${esc(p.title)}</a></h3><p>${esc(p.description)}</p><time datetime="${p.date}">${fmtDate(p.date)}</time></article>`;
 }
 function listaArtigos({ heading, intro, items, basePath, title, description, crumbs, robots }) {
@@ -292,15 +296,18 @@ function postPage(p) {
   const calcs = (p.calculadoras || []).filter(s => CALCS[s]);
   const body = `${breadcrumbHtml(crumbs)}<div class="layout"><div class="main-col"><article class="post">
 <header class="post-head"><a class="badge" href="${url(catUrl(cat))}">${esc(cat)}</a><h1>${esc(p.title)}</h1><p class="lead">${esc(p.description)}</p>
-<p class="meta"><span>Por <strong>Redação ${esc(config.siteName)}</strong></span><span>Publicado em <time datetime="${p.date}">${fmtDate(p.date)}</time></span></p></header>
+<p class="meta"><span>Por <strong>Redação ${esc(config.siteName)}</strong></span><span>Publicado em <time datetime="${p.date}">${fmtDate(p.date)}</time></span></p>
+${shareBox(abs(postUrl(p)), p.title)}</header>
+${capa(p) ? `<img class="capa" src="${url(capa(p))}" width="1200" height="675" alt="${esc(p.title)}" fetchpriority="high">` : ''}
 <div class="content">${html}</div>
 ${calcs.length ? `<aside class="cta-calc"><strong>Faça a conta:</strong><div class="calc-grid calc-grid-sm">${calcs.map(calcCard).join('')}</div></aside>` : ''}
 ${faqHtml(faq)}
+${shareBox(abs(postUrl(p)), p.title)}
 ${p.sourceUrl ? `<p class="source">Fonte consultada: <a href="${esc(p.sourceUrl)}" target="_blank" rel="nofollow noopener">${esc(p.sourceName || 'link')}</a></p>` : ''}
 </article></div>${sidebar()}</div>`;
-  const jsonld = [{ '@type': 'NewsArticle', headline: p.title.slice(0, 110), description: p.description, datePublished: p.date, dateModified: p.updated || p.date, mainEntityOfPage: abs(postUrl(p)), image: [abs('/og-image.png')], inLanguage: 'pt-BR', articleSection: cat, author: { '@type': 'Organization', name: `Redação ${config.siteName}`, url: abs('/sobre/') }, publisher }, breadcrumbLd(crumbs)];
+  const jsonld = [{ '@type': 'NewsArticle', headline: p.title.slice(0, 110), description: p.description, datePublished: p.date, dateModified: p.updated || p.date, mainEntityOfPage: abs(postUrl(p)), image: [abs(capa(p) || '/og-image.png')], inLanguage: 'pt-BR', articleSection: cat, author: { '@type': 'Organization', name: `Redação ${config.siteName}`, url: abs('/sobre/') }, publisher }, breadcrumbLd(crumbs)];
   if (faq.length) jsonld.push(faqLd(faq));
-  write(path.join('artigos', p.slug, 'index.html'), layout({ title: p.title, description: p.description, canonical: postUrl(p), body, jsonld, ogType: 'article', current: 'artigos', extraHead: `<meta property="article:published_time" content="${p.date}">\n` }));
+  write(path.join('artigos', p.slug, 'index.html'), layout({ title: p.title, description: p.description, canonical: postUrl(p), body, jsonld, ogType: 'article', current: 'artigos', ogImage: capa(p), extraHead: `<meta property="article:published_time" content="${p.date}">\n` }));
 }
 
 function staticPages() {
@@ -332,6 +339,8 @@ function feeds() {
 fs.rmSync(DIST, { recursive: true, force: true });
 fs.mkdirSync(path.join(DIST, 'js'), { recursive: true });
 for (const f of fs.readdirSync(path.join(ROOT, 'assets'))) fs.copyFileSync(path.join(ROOT, 'assets', f), path.join(DIST, f));
+const CAPAS = path.join(ROOT, 'content', 'capas');
+if (fs.existsSync(CAPAS)) { fs.mkdirSync(path.join(DIST, 'capas'), { recursive: true }); for (const f of fs.readdirSync(CAPAS)) fs.copyFileSync(path.join(CAPAS, f), path.join(DIST, 'capas', f)); }
 for (const f of ['calc.mjs', 'calculadoras.mjs', 'app.mjs']) fs.copyFileSync(path.join(ROOT, 'src', f), path.join(DIST, 'js', f));
 
 home();
