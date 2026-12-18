@@ -1,5 +1,6 @@
 {
   "used": [
+    "https://www.camara.leg.br/noticias/1331591-comissao-de-constituicao-e-justica-aprova-criacao-da-central-do-jovem-trabalhador-inovador",
     "https://g1.globo.com/economia/noticia/2026/12/18/salario-minimo-de-r-1743-em-2027-veja-o-que-muda-no-inss-pispasep-e-outros-beneficios.ghtml",
     "https://g1.globo.com/trabalho-e-carreira/noticia/2026/12/18/13o-salario-pagamento-2a-parcela-calculadora.ghtml",
     "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/conselho-do-fgts-eleva-limite-e-reduz-juros-do-minha-casa-minha-vida",
@@ -22,6 +23,10 @@
     "https://agenciabrasil.ebc.com.br/politica/noticia/2026-12/governo-pede-ao-stf-rejeicao-de-acoes-contra-jornada-5x2"
   ],
   "recentes": [
+    {
+      "titulo": "Comissão de Constituição e Justiça aprova criação da Central do Jovem Trabalhador Inovador",
+      "data": "2026-12-18T16:39:14-03:00"
+    },
     {
       "titulo": "Salário mínimo de R$ 1.743 em 2027: veja o que muda no INSS, PIS/Pasep e outros benefícios",
       "data": "2026-12-18T12:30:47-03:00"
