@@ -1,5 +1,6 @@
 {
   "used": [
+    "https://www.camara.leg.br/noticias/1309872-projeto-preve-telepericia-medica-permanente-do-inss-em-todo-o-pais",
     "https://g1.globo.com/tecnologia/ciberseguranca/noticia/2026/12/19/como-proteger-seus-dados-pessoais-ao-comprar-uma-viagem-de-ferias-pela-internet.ghtml",
     "https://g1.globo.com/economia/noticia/2026/12/18/governo-confirma-salario-minimo-de-r-1743-a-partir-de-janeiro-decreto-deve-sair-antes-do-natal.ghtml",
     "https://www.camara.leg.br/noticias/1331591-comissao-de-constituicao-e-justica-aprova-criacao-da-central-do-jovem-trabalhador-inovador",
@@ -25,6 +26,10 @@
     "https://agenciabrasil.ebc.com.br/politica/noticia/2026-12/governo-pede-ao-stf-rejeicao-de-acoes-contra-jornada-5x2"
   ],
   "recentes": [
+    {
+      "titulo": "Projeto prevê teleperícia médica permanente do INSS em todo o País",
+      "data": "2026-12-19T12:25:01-03:00"
+    },
     {
       "titulo": "Como proteger seus dados pessoais ao comprar uma viagem de férias pela internet",
       "data": "2026-12-19T08:24:00-03:00"
