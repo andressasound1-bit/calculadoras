@@ -1,5 +1,6 @@
 {
   "used": [
+    "https://agenciabrasil.ebc.com.br/cultura/noticia/2026-12/sonoridades-de-brasilia-embalam-programa-meu-pedaco-do-brasil",
     "https://g1.globo.com/economia/agronegocios/noticia/2026/12/20/escala-5x2-no-agronegocio-pode-criar-300-mil-novos-postos-de-trabalho-e-aumentar-custos-de-producao-diz-estudo.ghtml",
     "https://g1.globo.com/economia/noticia/2026/12/18/recebeu-o-13o-salario-veja-como-organizar-as-dividas-e-as-despesas-de-inicio-de-ano.ghtml",
     "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/aeroportos-do-pais-devem-receber-85-milhoes-de-passageiros-ate-51",
@@ -29,6 +30,10 @@
     "https://agenciabrasil.ebc.com.br/politica/noticia/2026-12/governo-pede-ao-stf-rejeicao-de-acoes-contra-jornada-5x2"
   ],
   "recentes": [
+    {
+      "titulo": "Sonoridades de Brasília embalam programa Meu Pedaço do Brasil",
+      "data": "2026-12-20T12:29:39-03:00"
+    },
     {
       "titulo": "Escala 5x2 no agronegócio pode criar 300 mil novos postos de trabalho e aumentar custos de produção, diz estudo",
       "data": "2026-12-20T08:23:56-03:00"
