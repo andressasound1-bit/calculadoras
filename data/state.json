@@ -231,6 +231,7 @@
     "pedido-demissao",
     "justa-causa",
     "vender-ferias",
-    "faltas-ferias"
+    "faltas-ferias",
+    "ferias-pagamento"
   ]
 }
