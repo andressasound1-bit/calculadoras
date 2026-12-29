@@ -1,5 +1,6 @@
 {
   "used": [
+    "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/desemprego-cai-para-5-menor-taxa-desde-2012",
     "https://g1.globo.com/trabalho-e-carreira/noticia/2026/12/29/licenca-paternidade-de-10-dias-comeca-a-valer-nesta-sexta-veja-quando-chega-a-20.ghtml",
     "https://agenciabrasil.ebc.com.br/geral/noticia/2026-12/demissoes-na-sabesp-apos-privatizacao-afetam-qualidade-da-agua",
     "https://g1.globo.com/trabalho-e-carreira/noticia/2026/12/28/como-a-menopausa-expulsa-mulheres-de-seus-empregos.ghtml",
@@ -53,6 +54,10 @@
     "https://agenciabrasil.ebc.com.br/politica/noticia/2026-12/governo-pede-ao-stf-rejeicao-de-acoes-contra-jornada-5x2"
   ],
   "recentes": [
+    {
+      "titulo": "Desemprego cai para 5%, menor taxa desde 2012",
+      "data": "2026-12-29T12:40:39-03:00"
+    },
     {
       "titulo": "Licença-paternidade de 10 dias começa a valer nesta sexta; veja quando chega a 20",
       "data": "2026-12-29T08:40:00-03:00"
