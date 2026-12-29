@@ -1,5 +1,6 @@
 {
   "used": [
+    "https://www12.senado.leg.br/noticias/materias/2026/12/29/lei-garante-beneficio-social-a-trabalhador-contratado-por-safra",
     "https://www.camara.leg.br/noticias/1332980-comissao-de-constituicao-e-justica-aprova-garantia-de-pagamento-a-profissionais-de-saude-em-parcerias-com-organizacoes-sociais",
     "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/desemprego-cai-para-5-menor-taxa-desde-2012",
     "https://g1.globo.com/trabalho-e-carreira/noticia/2026/12/29/licenca-paternidade-de-10-dias-comeca-a-valer-nesta-sexta-veja-quando-chega-a-20.ghtml",
@@ -55,6 +56,10 @@
     "https://agenciabrasil.ebc.com.br/politica/noticia/2026-12/governo-pede-ao-stf-rejeicao-de-acoes-contra-jornada-5x2"
   ],
   "recentes": [
+    {
+      "titulo": "Lei garante benefício social a trabalhador contratado por safra",
+      "data": "2026-12-29T20:21:26-03:00"
+    },
     {
       "titulo": "Comissão de Constituição e Justiça aprova garantia de pagamento a profissionais de saúde em parcerias com Organizações Sociais",
       "data": "2026-12-29T16:45:26-03:00"
