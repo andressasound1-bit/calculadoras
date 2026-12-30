@@ -1,5 +1,6 @@
 {
   "used": [
+    "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/brasil-perde-12-mil-empregos-em-novembro-saldo-do-ano-e-positivo",
     "https://g1.globo.com/empreendedorismo/noticia/2026/12/30/tudo-o-que-muda-para-o-mei-em-2027.ghtml",
     "https://g1.globo.com/trabalho-e-carreira/noticia/2026/12/30/abono-salarial-pispasep-2026-prazo-para-saque-termina-hoje-veja-como-receber.ghtml",
     "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/lci-e-lca-passam-pagar-ir-de-5-em-2027-veja-o-que-muda",
@@ -59,6 +60,10 @@
     "https://agenciabrasil.ebc.com.br/politica/noticia/2026-12/governo-pede-ao-stf-rejeicao-de-acoes-contra-jornada-5x2"
   ],
   "recentes": [
+    {
+      "titulo": "Brasil perde 12 mil empregos em novembro; saldo do ano é positivo",
+      "data": "2026-12-30T20:23:43-03:00"
+    },
     {
       "titulo": "Aumento no faturamento, perdão das dívidas e mais: veja tudo o que muda para o MEI em 2027",
       "data": "2026-12-30T16:45:21-03:00"
