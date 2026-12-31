@@ -1,5 +1,6 @@
 {
   "used": [
+    "https://g1.globo.com/empreendedorismo/noticia/2026/12/31/mei-tera-contribuicao-mensal-maior-em-2027-veja-os-novos-valores.ghtml",
     "https://g1.globo.com/economia/noticia/2026/12/30/pagamento-do-inss-de-janeiro-veja-calendario-e-datas.ghtml",
     "https://agenciabrasil.ebc.com.br/saude/noticia/2026-12/ferias-exigem-atencao-alimentacao-de-criancas-e-adolescentes",
     "https://g1.globo.com/trabalho-e-carreira/noticia/2026/12/31/quando-sera-o-quinto-dia-util-de-janeiro-de-2027-veja-data-para-pagamentos-dos-salarios.ghtml",
@@ -63,6 +64,10 @@
     "https://agenciabrasil.ebc.com.br/politica/noticia/2026-12/governo-pede-ao-stf-rejeicao-de-acoes-contra-jornada-5x2"
   ],
   "recentes": [
+    {
+      "titulo": "MEI terá contribuição mensal maior em 2027; veja os novos valores",
+      "data": "2026-12-31T20:22:15-03:00"
+    },
     {
       "titulo": "Pagamento do INSS de janeiro: veja calendário e datas",
       "data": "2026-12-31T16:38:54-03:00"
@@ -298,10 +303,6 @@
     {
       "titulo": "Comissão aprova ampliação da isenção do IR para aposentados e pensionistas a partir dos 70 anos",
       "data": "2026-12-12T17:59:10-03:00"
-    },
-    {
-      "titulo": "Escala 5x2: portaria estende compensação de folgas a mais categorias",
-      "data": "2026-12-12T17:48:39-03:00"
     }
   ],
   "guias": [
