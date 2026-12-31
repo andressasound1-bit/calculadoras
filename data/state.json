@@ -1,5 +1,6 @@
 {
   "used": [
+    "https://g1.globo.com/economia/noticia/2026/12/30/pagamento-do-inss-de-janeiro-veja-calendario-e-datas.ghtml",
     "https://agenciabrasil.ebc.com.br/saude/noticia/2026-12/ferias-exigem-atencao-alimentacao-de-criancas-e-adolescentes",
     "https://g1.globo.com/trabalho-e-carreira/noticia/2026/12/31/quando-sera-o-quinto-dia-util-de-janeiro-de-2027-veja-data-para-pagamentos-dos-salarios.ghtml",
     "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/brasil-perde-12-mil-empregos-em-novembro-saldo-do-ano-e-positivo",
@@ -62,6 +63,10 @@
     "https://agenciabrasil.ebc.com.br/politica/noticia/2026-12/governo-pede-ao-stf-rejeicao-de-acoes-contra-jornada-5x2"
   ],
   "recentes": [
+    {
+      "titulo": "Pagamento do INSS de janeiro: veja calendário e datas",
+      "data": "2026-12-31T16:38:54-03:00"
+    },
     {
       "titulo": "Férias exigem atenção à alimentação de crianças e adolescentes",
       "data": "2026-12-31T12:40:09-03:00"
@@ -297,10 +302,6 @@
     {
       "titulo": "Escala 5x2: portaria estende compensação de folgas a mais categorias",
       "data": "2026-12-12T17:48:39-03:00"
-    },
-    {
-      "titulo": "Governo pede ao STF rejeição de ações contra jornada 5X2",
-      "data": "2026-12-12T17:23:17-03:00"
     }
   ],
   "guias": [
