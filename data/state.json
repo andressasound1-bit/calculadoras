@@ -1,5 +1,6 @@
 {
   "used": [
+    "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/salario-paternidade-pode-ser-pedido-partir-desta-sexta-entenda",
     "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/pacote-fiscal-veja-mudancas-que-comecam-valer-nesta-sexta-feira",
     "https://g1.globo.com/economia/noticia/2027/01/01/salario-minimo-o-que-muda.ghtml",
     "https://g1.globo.com/empreendedorismo/noticia/2026/12/31/mei-tera-contribuicao-mensal-maior-em-2027-veja-os-novos-valores.ghtml",
@@ -66,6 +67,10 @@
     "https://agenciabrasil.ebc.com.br/politica/noticia/2026-12/governo-pede-ao-stf-rejeicao-de-acoes-contra-jornada-5x2"
   ],
   "recentes": [
+    {
+      "titulo": "Salário-paternidade pode ser pedido a partir desta sexta; entenda",
+      "data": "2027-01-01T16:39:45-03:00"
+    },
     {
       "titulo": "Pacote fiscal: veja mudanças que começam a valer nesta sexta-feira",
       "data": "2027-01-01T12:41:20-03:00"
@@ -301,10 +306,6 @@
     {
       "titulo": "13º salário: prazo para pagamento da 2ª parcela termina nesta semana; calculadora mostra o valor a receber",
       "data": "2026-12-14T09:32:39-03:00"
-    },
-    {
-      "titulo": "Operação Verão no Rio: críticas de trabalhadores, elogios de turistas",
-      "data": "2026-12-13T20:45:08-03:00"
     }
   ],
   "guias": [
