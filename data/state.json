@@ -1,5 +1,6 @@
 {
   "used": [
+    "https://g1.globo.com/economia/noticia/2027/01/01/salario-minimo-o-que-muda.ghtml",
     "https://g1.globo.com/empreendedorismo/noticia/2026/12/31/mei-tera-contribuicao-mensal-maior-em-2027-veja-os-novos-valores.ghtml",
     "https://g1.globo.com/economia/noticia/2026/12/30/pagamento-do-inss-de-janeiro-veja-calendario-e-datas.ghtml",
     "https://agenciabrasil.ebc.com.br/saude/noticia/2026-12/ferias-exigem-atencao-alimentacao-de-criancas-e-adolescentes",
@@ -64,6 +65,10 @@
     "https://agenciabrasil.ebc.com.br/politica/noticia/2026-12/governo-pede-ao-stf-rejeicao-de-acoes-contra-jornada-5x2"
   ],
   "recentes": [
+    {
+      "titulo": "Salário mínimo de R$ 1.743 passa a valer: o que muda no INSS, PIS/Pasep e outros benefícios",
+      "data": "2027-01-01T08:37:12-03:00"
+    },
     {
       "titulo": "MEI terá contribuição mensal maior em 2027; veja os novos valores",
       "data": "2026-12-31T20:22:15-03:00"
@@ -299,10 +304,6 @@
     {
       "titulo": "Ajuste fiscal mira concessões de benefícios sociais por decisão judicial; entenda",
       "data": "2026-12-13T08:59:19-03:00"
-    },
-    {
-      "titulo": "Comissão aprova ampliação da isenção do IR para aposentados e pensionistas a partir dos 70 anos",
-      "data": "2026-12-12T17:59:10-03:00"
     }
   ],
   "guias": [
