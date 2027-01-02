@@ -1,5 +1,6 @@
 {
   "used": [
+    "https://g1.globo.com/trabalho-e-carreira/noticia/2027/01/01/o-que-muda-para-meis-pequenas-empresas-autonomos-e-quem-quer-se-aposentar.ghtml",
     "https://g1.globo.com/trabalho-e-carreira/noticia/2027/01/01/aposentadoria-entenda-como-calcular.ghtml",
     "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/salario-paternidade-pode-ser-pedido-partir-desta-sexta-entenda",
     "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/pacote-fiscal-veja-mudancas-que-comecam-valer-nesta-sexta-feira",
@@ -68,6 +69,10 @@
     "https://agenciabrasil.ebc.com.br/politica/noticia/2026-12/governo-pede-ao-stf-rejeicao-de-acoes-contra-jornada-5x2"
   ],
   "recentes": [
+    {
+      "titulo": "Ano novo, regras novas: o que muda para MEIs, pequenas empresas, autônomos e quem quer se aposentar",
+      "data": "2027-01-02T08:24:58-03:00"
+    },
     {
       "titulo": "Aposentadoria fica mais difícil em 2027? Entenda as novas regras e como calcular o benefício",
       "data": "2027-01-01T20:19:15-03:00"
@@ -303,10 +308,6 @@
     {
       "titulo": "Semana de 42 horas e dois dias de folga começa a valer nesta quarta-feira",
       "data": "2026-12-14T20:56:58-03:00"
-    },
-    {
-      "titulo": "Amigo secreto na firma: sou obrigado a participar? Veja como recusar sem prejudicar sua carreira",
-      "data": "2026-12-14T17:15:39-03:00"
     }
   ],
   "guias": [
