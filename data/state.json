@@ -1,5 +1,6 @@
 {
   "used": [
+    "https://g1.globo.com/empreendedorismo/noticia/2027/01/01/mei-2027-dividas-teto-pix-contribuicao.ghtml",
     "https://g1.globo.com/trabalho-e-carreira/noticia/2027/01/01/o-que-muda-para-meis-pequenas-empresas-autonomos-e-quem-quer-se-aposentar.ghtml",
     "https://g1.globo.com/trabalho-e-carreira/noticia/2027/01/01/aposentadoria-entenda-como-calcular.ghtml",
     "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/salario-paternidade-pode-ser-pedido-partir-desta-sexta-entenda",
@@ -69,6 +70,10 @@
     "https://agenciabrasil.ebc.com.br/politica/noticia/2026-12/governo-pede-ao-stf-rejeicao-de-acoes-contra-jornada-5x2"
   ],
   "recentes": [
+    {
+      "titulo": "MEI 2027: entenda perdão de dívidas, aumento do teto, concessão de R$ 5 mil, tributos e contribuição maior",
+      "data": "2027-01-02T12:26:00-03:00"
+    },
     {
       "titulo": "Ano novo, regras novas: o que muda para MEIs, pequenas empresas, autônomos e quem quer se aposentar",
       "data": "2027-01-02T08:24:58-03:00"
@@ -304,10 +309,6 @@
     {
       "titulo": "Escala 5x2 começa a valer amanhã: veja perguntas e respostas sobre as novas regras",
       "data": "2026-12-15T17:15:36-03:00"
-    },
-    {
-      "titulo": "Semana de 42 horas e dois dias de folga começa a valer nesta quarta-feira",
-      "data": "2026-12-14T20:56:58-03:00"
     }
   ],
   "guias": [
